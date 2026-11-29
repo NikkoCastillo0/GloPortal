@@ -20,6 +20,7 @@ const customerPortalLinks = [
   { label: "My Vehicles", href: "/viewvehicle"},
   { label: "Add Vehicle", href: "/addvehicle"},
   { label: "Edit Profile", href: "/editprofile"},
+  { label: "Change Password", href: "/changepassword"},
 ];
 
 const adminPortalLinks = [
@@ -28,7 +29,7 @@ const adminPortalLinks = [
   { label: "Appointments", href: "/viewappointments"},
   { label: "Inventory", href: "/viewinventory"},
   { label: "Customers", href: "/viewcustomers"},
-  { label: "Services", href: "/editservices"},
+  { label: "Services", href: "/viewservices"},
 ]
 
 export default function Header({

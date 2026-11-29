@@ -29,6 +29,7 @@ import ViewServices from "./pages/ViewServices.jsx";
 import AddServices from "./pages/AddServices.jsx";
 import CreateAppointmentRequest from "./pages/CreateAppointmentRequest.jsx";
 import EditAppointmentRequest from "./pages/EditAppointmentRequest.jsx";
+import ChangePassword from './pages/ChangePassword.jsx';
 
 const router = createBrowserRouter([
   { path: "/", element: <Homepage /> },
@@ -73,10 +74,13 @@ const router = createBrowserRouter([
   { path: "/createappointmentrequest", element: <CreateAppointmentRequest /> },
   { path: "/editappointmentrequest", element: <EditAppointmentRequest /> },
 
-  { path: "/viewappointmentrequests", element: <ViewAppointmentRequests /> },
-  { path: "/privacy-policy", element: <PrivacyPolicy /> },
-  { path: "/terms-of-service", element: <TermsOfService /> },
-]);
+
+    {path: "/viewappointmentrequests", element: <ViewAppointmentRequests />},
+    {path: "/privacy-policy", element: <PrivacyPolicy />},
+    {path: "/changepassword", element: <RouteAccess requiredRole="customer"><ChangePassword /></RouteAccess>},
+    {path: "/terms-of-service", element: <TermsOfService />}
+
+  ])
 
 export default function App() {
   return <RouterProvider router={router} />;

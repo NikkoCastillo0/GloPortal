@@ -11,7 +11,7 @@ export default function AdminDashboard({ summary = null, children }) {
   const count = (value) =>
     value == null ? "—" : value.toLocaleString("en-US");
   const actionClassName =
-    "inline-flex min-h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white px-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+    "inline-flex min-h-10 items-center justify-center rounded-full bg-[#323232] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#323232]";
 
   return (
     <main className="mx-auto max-w-382.5 px-5 pb-10 pt-7 md:px-12 md:py-16">

@@ -22,17 +22,24 @@ export default function DashboardCard({
       }
     >
       {title && (
-        <div className="flex items-center justify-between bg-[#323232] px-6 py-4">
+        <div className="bg-[#323232] px-6 py-4">
           <h2
             id={`card-title-${title.toLowerCase().replace(/\s+/g, "-")}`}
             className="text-2xl font-bold text-white"
           >
             {title}
           </h2>
-          {action && <div className="ml-4">{action}</div>}
         </div>
       )}
-      <div className="p-6 wrap-anywhere">{children}</div>
+
+      <div className="p-6 wrap-anywhere">
+        {children}
+        {action && (
+          <div className="mt-4 flex justify-center">
+            {action}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

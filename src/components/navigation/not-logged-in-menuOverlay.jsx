@@ -62,18 +62,19 @@ export default function MenuOverlay({
             >
               Contact
             </a>
-            {isSignedIn && (
-                <a
-                    href={userRole === "admin" ? "/adminportal" : "/customerportal"}
-                    onClick={onClose}
-                    className="rounded-lg px-4 py-3 font-semibold text-black transition hover:bg-gray-100"
-                >
-                    {userRole === "admin" ? "Admin Portal" : "Customer Dashboard"}
-                </a>
-            )}
-
-            <div className="my-3 border-t border-gray-200" />
           </div>
+
+          {isSignedIn && (userRole === "admin" || userRole === "customer") && (
+            <a
+              href={userRole === "admin" ? "/adminportal" : "/customerportal"}
+              onClick={onClose}
+              className="rounded-lg px-4 py-3 font-semibold text-black transition hover:bg-gray-100"
+            >
+              {userRole === "admin" ? "Admin Portal" : "Customer Dashboard"}
+            </a>
+          )}
+
+          <div className="my-3 border-t border-gray-200 md:hidden" />
 
           {isSignedIn ? (
             <button

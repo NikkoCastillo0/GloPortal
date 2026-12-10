@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase.js'
 import Header from '../components/layout/Header.jsx'
+import { AdminPageLayout, AdminPageHeader } from '../components/admin/AdminPageLayout.jsx'
 import {
   SHOP_TIMEZONE,
   addDays,
@@ -478,23 +479,30 @@ export default function ShopAvailability() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f6f4] text-[#323232]">
-      <Header role="admin" />
+    <AdminPageLayout header={<Header role="admin" isHome={false} />}>
+      <AdminPageHeader
+        title="Shop Availability"
+        action={
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={saveAvailability}
+              disabled={saving || loading || !dirty}
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white hover:bg-[#242424] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {saving ? 'Saving…' : 'Save changes'}
+            </button>
+            <Link
+              to="/adminportal"
+              className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#323232] px-6 py-3 font-semibold text-[#323232]"
+            >
+              Return
+            </Link>
+          </div>
+        }
+      />
 
-      <main className="w-full px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <h1 className="text-3xl font-bold">Shop Availability</h1>
-
-          <button
-            type="button"
-            onClick={saveAvailability}
-            disabled={saving || loading || !dirty}
-            className="min-h-11 rounded-full bg-[#323232] px-6 font-semibold text-white hover:bg-[#242424] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {saving ? 'Saving…' : 'Save changes'}
-          </button>
-        </div>
-
+      <div className="space-y-5">
         <div className="mb-5 flex items-center justify-between gap-3">
           <button
             type="button"
@@ -675,7 +683,7 @@ export default function ShopAvailability() {
             </button>
           </>
         )}
-      </main>
-    </div>
+      </div>
+    </AdminPageLayout>
   )
 }

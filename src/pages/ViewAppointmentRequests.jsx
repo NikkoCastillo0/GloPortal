@@ -42,12 +42,20 @@ export default function ViewAppointmentRequests() {
         title="Appointment Requests"
         description="Review pending appointment requests and accept or deny each one."
         action={
+          <div className="flex flex-wrap items-center gap-3">
             <Link
-                to="/createappointmentrequest"
-                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#323232] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#484848]"
+              to="/createappointmentrequest"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white"
             >
-                Manually create appointment
+              Create appointment requests
             </Link>
+            <Link
+              to="/adminportal"
+              className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#323232] px-6 py-3 font-semibold text-[#323232]"
+            >
+              Return
+            </Link>
+          </div>
         }
         />
 

@@ -3,6 +3,4 @@
 export const customerQuickActions = {
   editProfile: '/editprofile',
   bookAppointment: '/monthlybooking',
-  addVehicle: null,
-  editVehicles: null,
 }

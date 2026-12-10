@@ -27,19 +27,6 @@ const columns = [
     render: (customer) => `${customer.vehicles.length} · ${customer.vehicles.join(', ')}`,
   },
   { key: 'completedJobs', header: 'Completed Jobs' },
-  {
-    key: 'edit',
-    header: 'Edit',
-    render: (customer) => (
-      <Link
-        to={`/editcustomer?id=${customer.id}`}
-        aria-label={`Edit ${customer.firstName} ${customer.lastName}`}
-        className="inline-flex min-h-11 items-center rounded-lg border border-[#bdbdbd] bg-white px-4 font-semibold text-[#323232] hover:bg-[#f4f4f4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#323232]"
-      >
-        Edit
-      </Link>
-    ),
-  },
 ]
 
 // GP-301: UI-only controls retain input without filtering the mock records.
@@ -53,18 +40,18 @@ export default function ViewCustomers() {
         title="All Customers"
         description="Customer contact, vehicle and job history."
         action={
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/addcustomer"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white hover:bg-[#484848]"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white"
             >
-              Add customer
+              Create customers
             </Link>
             <Link
-              to="/editcustomer"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#bdbdbd] bg-white px-6 py-3 font-semibold text-[#323232] hover:bg-[#f4f4f4]"
+              to="/adminportal"
+              className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#323232] px-6 py-3 font-semibold text-[#323232]"
             >
-              Edit Customers
+              Return
             </Link>
           </div>
         }
@@ -108,7 +95,19 @@ export default function ViewCustomers() {
             />
           }
         />
-        <AdminDataTable rows={customersMock} columns={columns} />
+        <AdminDataTable
+          rows={customersMock}
+          columns={columns}
+          actions={(customer) => (
+            <Link
+              to={`/editcustomer?id=${customer.id}`}
+              aria-label={`Edit ${customer.firstName} ${customer.lastName}`}
+              className="inline-flex min-h-10 items-center rounded-lg border border-[#bdbdbd] bg-white px-4 font-semibold text-[#323232] hover:bg-[#f4f4f4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#323232]"
+            >
+              Edit
+            </Link>
+          )}
+        />
       </div>
     </AdminPageLayout>
   )

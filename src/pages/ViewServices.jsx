@@ -94,12 +94,20 @@ export default function ViewServices() {
       <AdminPageHeader
         title="Services"
         action={
-          <a
-            href="/addservices"
-            className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white"
-          >
-            Add service
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/addservices"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white"
+            >
+              Create services
+            </a>
+            <a
+              href="/adminportal"
+              className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#323232] px-6 py-3 font-semibold text-[#323232]"
+            >
+              Return
+            </a>
+          </div>
         }
       >
         <AdminPagination

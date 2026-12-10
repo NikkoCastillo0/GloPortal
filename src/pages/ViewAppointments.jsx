@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Header from '../components/layout/Header.jsx'
 import AppointmentFilters from '../components/viewAppointments/AppointmentFilters.jsx'
 import AppointmentTable from '../components/viewAppointments/AppointmentTable.jsx'
@@ -120,12 +121,20 @@ export default function ViewAppointments() {
         <AdminPageHeader
           title="All Appointments"
           action={
-            <a
-              href="createappointment"
-              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white"
-            >
-              Create appointments
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/createappointment"
+                className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white"
+              >
+                Create appointments
+              </Link>
+              <Link
+                to="/adminportal"
+                className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#323232] px-6 py-3 font-semibold text-[#323232]"
+              >
+                Return
+              </Link>
+            </div>
           }
         >
           <AdminPagination

@@ -4,8 +4,6 @@ import { customerQuickActions } from '../../config/customerQuickActions.js'
 const actions = [
   { id: 'editProfile', label: 'Edit Profile', visibility: 'block' },
   { id: 'bookAppointment', label: 'Book Appointment', visibility: 'block' },
-  { id: 'addVehicle', label: 'Add Vehicle', visibility: 'hidden md:block' },
-  { id: 'editVehicles', label: 'Edit Vehicles', visibility: 'block md:hidden' },
 ]
 
 const actionStyles = 'w-full rounded-lg bg-gray-200 px-6 py-4 text-left text-xl font-extrabold text-gray-900 transition-colors'

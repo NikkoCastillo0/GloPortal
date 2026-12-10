@@ -90,12 +90,20 @@ export default function ViewInventory() {
         title="Inventory"
         description="Current shop supplies and restock information."
         action={
-          <Link
-            to="/addinventoryitem"
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white hover:bg-[#484848] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#323232] sm:w-auto"
-          >
-            Add Item
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/addinventoryitem"
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#323232] px-6 py-3 font-semibold text-white"
+            >
+              Create inventory
+            </Link>
+            <Link
+              to="/adminportal"
+              className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#323232] px-6 py-3 font-semibold text-[#323232]"
+            >
+              Return
+            </Link>
+          </div>
         }
       />
 
@@ -134,12 +142,12 @@ export default function ViewInventory() {
         }
       />
 
-      {/* Keep the shared wide table above its minimum width; use cards on tablets too. */}
-      <div className="hidden min-w-0 xl:block">
+      {/* Keep the shared wide table above its minimum width; use cards on mobile. */}
+      <div className="hidden min-w-0 md:block">
         <AdminDataTable rows={SAMPLE_INVENTORY} columns={columns} emptyMessage="No inventory items found." />
       </div>
 
-      <section aria-label="Inventory items" className="grid min-w-0 gap-3 sm:grid-cols-2 xl:hidden">
+      <section aria-label="Inventory items" className="grid min-w-0 gap-3 md:hidden">
         {SAMPLE_INVENTORY.map((item) => (
           <article
             key={item.id}

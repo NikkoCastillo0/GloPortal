@@ -46,16 +46,16 @@ export default function Vehicles() {
       />
 
       <main className="mx-auto box-border w-[calc(100%-48px)] max-w-280 py-8 pb-16 max-lg:w-[calc(100%-32px)] max-lg:max-w-120 max-lg:pt-7 max-lg:pb-12">
-        <div className="mb-6 ml-6 flex items-center gap-6 max-lg:mb-5 max-lg:ml-0 max-lg:justify-between max-lg:gap-3 max-[360px]:flex-wrap">
+        <div className="mb-6 ml-6 flex items-center justify-between gap-6 max-lg:mb-5 max-lg:ml-0 max-lg:gap-3 max-[360px]:flex-wrap">
           <h1 className="m-0 text-[clamp(28px,3vw,36px)] font-bold leading-[1.2] tracking-[-0.035em] max-lg:text-[28px]">
             Your Vehicles
           </h1>
           <button
-            className="inline-flex h-10 items-center rounded-lg bg-[#292929] px-5 text-sm font-semibold text-white hover:bg-[#111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#126b9b]"
-            onClick={() => navigate("/vehicles/add")}
+            className="inline-flex h-11 items-center justify-center rounded-full bg-[#323232] px-6 font-semibold text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2"
+            onClick={() => navigate("/customerportal")}
             type="button"
           >
-            Add vehicle
+            Return
           </button>
         </div>
 
@@ -122,6 +122,16 @@ export default function Vehicles() {
             ))}
           </div>
         </section>
+
+        <div className="mt-6 flex justify-end">
+          <button
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#323232] px-6 font-semibold text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2"
+            onClick={() => navigate("/vehicles/add")}
+            type="button"
+          >
+            Add vehicle
+          </button>
+        </div>
       </main>
     </div>
   );

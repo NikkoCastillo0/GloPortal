@@ -81,7 +81,12 @@ export default function ChangePassword() {
       <main className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Change Password</h1>
-          <Link to="/customerportal" className="rounded-md text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#323232]">Back to dashboard</Link>
+          <Link
+            to="/customerportal"
+            className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#323232] px-6 py-3 font-semibold text-[#323232]"
+          >
+            Return
+          </Link>
         </div>
 
         <form onSubmit={handleSubmit} aria-label="Change password" aria-busy={saving} className="rounded-2xl border border-[#e1deda] bg-white p-5 shadow-sm sm:p-8">

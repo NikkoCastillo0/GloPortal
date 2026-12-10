@@ -5,7 +5,7 @@ export default function MenuOverlay({
   userRole,
   onSignOut,
 }) {
-  if (!isOpen) return null;
+  if (!isOpen) return null
 
   return (
     <>
@@ -62,27 +62,28 @@ export default function MenuOverlay({
             >
               Contact
             </a>
-            {isSignedIn && (
-                <a
-                    href={userRole === "admin" ? "/adminportal" : "/customerportal"}
-                    onClick={onClose}
-                    className="rounded-lg px-4 py-3 font-semibold text-black transition hover:bg-gray-100"
-                >
-                    {userRole === "admin" ? "Admin Portal" : "Customer Dashboard"}
-                </a>
-            )}
 
             <div className="my-3 border-t border-gray-200" />
           </div>
 
           {isSignedIn ? (
-            <button
-              type="button"
-              onClick={onSignOut}
-              className="cursor-pointer rounded-lg bg-black px-4 py-3 text-center font-semibold text-white transition hover:bg-[#1f1f1f]"
-            >
-              Sign Out
-            </button>
+            <>
+              <a
+                href={userRole === "admin" ? "/adminportal" : "/customerportal"}
+                onClick={onClose}
+                className="rounded-lg px-4 py-3 font-semibold text-black transition hover:bg-gray-100"
+              >
+                {userRole === "admin" ? "Admin Dashboard" : "Customer Dashboard"}
+              </a>
+
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="cursor-pointer rounded-lg bg-black px-4 py-3 text-center font-semibold text-white transition hover:bg-[#1f1f1f]"
+              >
+                Sign Out
+              </button>
+            </>
           ) : (
             <>
               <a
@@ -105,5 +106,5 @@ export default function MenuOverlay({
         </nav>
       </div>
     </>
-  );
+  )
 }

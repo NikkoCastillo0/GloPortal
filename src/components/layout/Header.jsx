@@ -15,7 +15,6 @@ const homeMenuLinks = [
 ];
 
 const customerPortalLinks = [
-  { label: "Customer Dashboard", href: "/customerportal"},
   { label: "Book Appointment", href: "/monthlybooking"},
   { label: "My Vehicles", href: "/viewvehicle"},
   { label: "Add Vehicle", href: "/addvehicle"},
@@ -24,7 +23,6 @@ const customerPortalLinks = [
 ];
 
 const adminPortalLinks = [
-  { label: "Admin Dashboard", href: "/adminportal"},
   { label: "Appointment Requests", href: "/viewappointmentrequests"},
   { label: "Appointments", href: "/viewappointments"},
   { label: "Inventory", href: "/viewinventory"},

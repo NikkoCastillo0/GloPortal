@@ -39,10 +39,10 @@ export default function AdminMenuOverlay({ isOpen, onClose, id, children }) {
             bg-white p-6.5 pt-6 pr-5.5 font-sans
             text-[#242424] shadow-[-10px_0_30px_rgba(0,0,0,0.19)] outline-none
             focus-visible:[outline:2px_solid_#242424] focus-visible:-outline-offset-4
-            md:right-4 md:top-4 md:h-118 md:max-h-[calc(100dvh-32px)]
-            md:w-127 md:max-w-[calc(100vw-32px)] md:gap-0
-            md:rounded-[20px] md:px-11.25 md:pb-14.5 md:pt-3.25
-            md:text-black md:shadow-none
+            md:right-4 md:top-4 md:box-border md:h-auto
+            md:max-h-[calc(100dvh-32px)] md:w-72
+            md:max-w-[calc(100vw-32px)] md:gap-0
+            md:rounded-2xl md:p-6 md:shadow-2xl
           "
         >
           <div className="relative h-14.75 shrink-0 md:h-19.25">
@@ -69,42 +69,26 @@ export default function AdminMenuOverlay({ isOpen, onClose, id, children }) {
           <div className="h-px shrink-0 bg-[#cfcfcd] md:hidden" />
 
           <nav
-            aria-label="Admin navigation"
+            aria-label={`${menuLabel} navigation`}
             className="
               flex shrink-0 flex-col gap-1 text-[21px] font-semibold leading-6.25
-              [&>:is(a,button)]:flex [&>:is(a,button)]:w-full
-              [&>:is(a,button)]:items-center [&>:is(a,button)]:gap-3
-              [&>:is(a,button)]:rounded-[12px] [&>:is(a,button)]:px-3
+              [&>:is(a,button)]:rounded-xl [&>:is(a,button)]:px-3
               [&>:is(a,button)]:py-3.75 [&>:is(a,button)]:text-left
               [&>:is(a,button)]:no-underline
-              *:aria-[aria-current=page]:bg-[#ececea]
-              md:mt-10.25 md:gap-4.25 md:text-[48px] md:leading-14.5
-              md:[&>:is(a,button)]:rounded-none md:[&>:is(a,button)]:p-0
-              md:*:aria-[aria-current=page]:bg-transparent
-              md:[&>:nth-child(2)]:-ml-px md:[&>:nth-child(3)]:-ml-px
+              [&>:is(a,button):hover]:bg-[#ececea]
+              [&>:is(a,button):focus-visible]:outline-2
+              [&>:is(a,button):focus-visible]:-outline-offset-2
+              [&>:is(a,button):focus-visible]:outline-[#323232]
+              md:mt-6 md:gap-2 md:whitespace-nowrap md:text-lg md:leading-normal
+              md:text-black md:[&>:is(a,button)]:rounded-lg
+              md:[&>:is(a,button)]:px-4 md:[&>:is(a,button)]:py-3
+              md:[&>:is(a,button)]:font-semibold              md:[&>:is(a,button):hover]:bg-gray-100
+              [&>div>button]:bg-black
+              [&>div>button]:text-white
+              [&>div>button:hover]:bg-[#1f1f1f]
             "
           >
-            {children ??
-              menuItems.map(({ label, icon, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  onClick={onClose}
-                  className="flex w-full items-center gap-3 rounded-[12px] px-3 py-3.75 text-left no-underline"
-                >
-                  <img
-                    src={icon}
-                    alt=""
-                    className="size-5 shrink-0 md:hidden"
-                  />
-                  <span className="min-w-0 flex-1">{label}</span>
-                  <img
-                    src={chevronIcon}
-                    alt=""
-                    className="size-4.5 shrink-0 md:hidden"
-                  />
-                </a>
-              ))}
+            {children}
           </nav>
 
           <div className="shrink-0 rounded-[18px] bg-[#303030] p-3.5 md:hidden">

@@ -34,10 +34,10 @@ export default function CustomerMenuOverlay({
             rounded-l-[24px] bg-white p-6.5 pt-6 pr-5.5
             font-sans text-[#242424] shadow-[-10px_0_30px_rgba(0,0,0,0.19)]
             outline-none
-            md:right-4 md:top-4 md:box-border md:h-59.25 md:max-h-[calc(100dvh-32px)]
-            md:w-72
-            md:max-w-[calc(100vw-32px)] md:gap-0 md:rounded-2xl
-            md:p-6 md:shadow-2xl
+            md:right-4 md:top-4 md:box-border md:h-auto
+            md:max-h-[calc(100dvh-32px)] md:w-72
+            md:max-w-[calc(100vw-32px)] md:gap-0
+            md:rounded-2xl md:p-6 md:shadow-2xl
           "
         >
           <div className="relative h-14.75 shrink-0 md:h-13.25 md:border-b md:border-gray-200 md:pb-4">
@@ -74,11 +74,16 @@ export default function CustomerMenuOverlay({
               [&>:is(a,button):focus-visible]:outline-2
               [&>:is(a,button):focus-visible]:-outline-offset-2
               [&>:is(a,button):focus-visible]:outline-[#323232]
-              *:aria-[aria-current=page]:bg-[#ececea]
-              md:mt-6 md:gap-0 md:whitespace-nowrap md:text-lg md:leading-7
-              md:text-black md:[&>:is(a,button)]:p-0
-              md:[&>:is(a,button)]:rounded-lg md:[&>:is(a,button)]:px-4
-              md:*:aria-[aria-current=page]:bg-transparent
+              md:mt-6 md:gap-2 md:whitespace-nowrap
+              md:text-lg md:leading-normal md:text-black
+              md:[&>:is(a,button)]:rounded-lg
+              md:[&>:is(a,button)]:px-4
+              md:[&>:is(a,button)]:py-3
+              md:[&>:is(a,button)]:font-semibold
+              md:[&>:is(a,button):hover]:bg-gray-100
+              [&>div>button]:!bg-black
+              [&>div>button]:!text-white
+              [&>div>button:hover]:!bg-[#1f1f1f]
             "
           >
             {children}

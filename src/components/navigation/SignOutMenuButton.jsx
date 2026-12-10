@@ -24,7 +24,9 @@ export default function SignOutMenuButton({ clearCacheOnSignOut = false }) {
     } catch (error) {
       console.error('Failed to sign out:', error)
       setSignOutError(
-        error instanceof Error ? error.message : 'Unable to sign out. Please try again.',
+        error instanceof Error
+          ? error.message
+          : 'Unable to sign out. Please try again.',
       )
     } finally {
       setIsSigningOut(false)
@@ -38,10 +40,12 @@ export default function SignOutMenuButton({ clearCacheOnSignOut = false }) {
         onClick={handleSignOut}
         disabled={isSigningOut}
         aria-busy={isSigningOut}
-        className="w-full rounded-lg bg-black px-4 py-3 text-center text-lg font-semibold text-white transition hover:bg-[#1f1f1f] disabled:opacity-70"
+        style={{ backgroundColor: '#000', color: '#fff' }}
+        className="w-full rounded-lg px-4 py-3 text-center text-lg font-semibold transition hover:bg-[#1f1f1f] disabled:opacity-70"
       >
         {isSigningOut ? 'Signing out...' : 'Sign out'}
       </button>
+
       {signOutError && <p role="alert">{signOutError}</p>}
     </div>
   )
